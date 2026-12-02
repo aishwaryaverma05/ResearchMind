@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Agent Research Analyst</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <a class="brand" href="#">
+          <div class="brand-mark">
+            <svg viewBox="0 0 64 64">
+              <path
+                d="M31 12c-7-9-20-3-19 7-9 4-8 17 0 21-2 10 8 17 17 12 2 5 8 5 10 0 9 5 19-2 17-12 8-4 9-17 0-21 1-10-12-16-19-7-2-5-8-5-10 0Z"
+              />
+              <path
+                d="M32 10v44M20 18c6 0 9 5 9 10M13 29h9M19 44c5-1 8-4 10-9M44 18c-6 0-9 5-9 10M51 29h-9M45 44c-5-1-8-4-10-9M24 24l5 4M40 24l-5 4M24 42l5-5M40 42l-5-5"
+              />
+              <circle cx="32" cy="32" r="3" />
+            </svg>
+          </div>
+
+          <span>Multi-Agent<br />Research Analyst</span>
+        </a>
+
+        <nav class="nav-menu">
+          <button class="nav-link active" data-page="Home">
+            <span class="nav-icon">⌂</span>Home
+          </button>
+
+          <button class="nav-link" data-page="My Reports">
+            <span class="nav-icon">◷</span>My Reports
+          </button>
+
+          <button class="nav-link" data-page="Settings">
+            <span class="nav-icon">⚙</span>Settings
+          </button>
+
+          <button class="nav-link" data-page="Help">
+            <span class="nav-icon">?</span>Help
+          </button>
+        </nav>
+
+        <div class="sidebar-promo">
+          <span class="rocket">♧</span>
+          <strong>Smarter Research.</strong>
+          <span>Powered by AI Agents.</span>
+        </div>
+
+        <div class="sidebar-wave"></div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HERO SECTION -->
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">RESEARCHMIND</p>
+
+            <h1>
+              Multi-Agent<br />
+              <span>Research Analyst</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Get comprehensive, evidence-backed research reports
+              <br class="desktop-break" />
+              powered by specialized AI agents.
+            </p>
+          </div>
+
+          <!-- AGENT ILLUSTRATION -->
+          <div class="agent-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="doc-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+              <b>⌕</b>
+            </div>
+
+            <div class="agent agent-top">
+              <i>●</i>
+              <small>Planner</small>
+            </div>
+
+            <div class="agent agent-left">
+              <i>●</i>
+              <small>Search</small>
+            </div>
+
+            <div class="agent agent-right">
+              <i>●</i>
+              <small>Writer</small>
+            </div>
+
+            <div class="agent agent-bottom-left">
+              <i>●</i>
+              <small>Reader</small>
+            </div>
+
+            <div class="agent agent-bottom-right">
+              <i>●</i>
+              <small>Critic</small>
+            </div>
+
+            <span class="spark spark-a">✦</span>
+            <span class="spark spark-b">✦</span>
+            <span class="spark spark-c">✧</span>
+          </div>
+        </header>
+
+        <!-- RESEARCH INPUT -->
+        <section class="research-panel">
+          <h2>
+            <span class="search-symbol">⌕</span>
+            Start a New Research Task
+          </h2>
+
+          <form id="research-form">
+            <div class="search-row">
+              <label class="sr-only" for="research-topic">
+                Research topic
+              </label>
+
+              <input
+                id="research-topic"
+                type="text"
+                placeholder="Enter your research topic... (e.g. Latest trends in Generative AI)"
+                autocomplete="off"
+              />
+
+              <button class="primary-button" type="submit">
+                <span>✧</span>
+                Start Research
+                <b>→</b>
+              </button>
+            </div>
+
+            <div class="suggestions">
+              <span class="suggest-label"> ♧ &nbsp;Try these: </span>
+
+              <button type="button" class="suggestion-chip">
+                Impact of AI in Healthcare
+              </button>
+
+              <button type="button" class="suggestion-chip">
+                Renewable Energy Trends
+              </button>
+
+              <button type="button" class="suggestion-chip">
+                Future of Web Development
+              </button>
+            </div>
+
+            <p id="form-message" class="form-message"></p>
+          </form>
+        </section>
+
+        <!-- GENERATED RESEARCH REPORT -->
+        <section class="result-section" id="result-section" hidden>
+          <div class="result-heading">
+            <h2>▤ Research Report</h2>
+            <span class="status">Generated</span>
+          </div>
+
+          <div class="result-card">
+            <div id="report-content" class="report-content"></div>
+
+            <div class="sources-container">
+              <h3>Research Sources</h3>
+              <ul id="sources-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="benefits">
+          <div class="benefit">
+            <span class="benefit-icon purple">ϟ</span>
+            <div>
+              <strong>Multi-Agent Workflow</strong>
+              <small>Collaborative AI agents</small>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <span class="benefit-icon cyan">◆</span>
+            <div>
+              <strong>Evidence-Based Results</strong>
+              <small>Research from web sources</small>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <span class="benefit-icon purple">⟳</span>
+            <div>
+              <strong>Quality Check</strong>
+              <small>Evaluation &amp; refinement</small>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <span class="benefit-icon purple">◷</span>
+            <div>
+              <strong>Save Time</strong>
+              <small>Get insights in minutes</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- RECENT REPORTS -->
+        <section class="reports-section">
+          <div class="section-heading">
+            <h2>
+              <span class="report-icon">▤</span>
+              Recent Reports
+            </h2>
+
+            <button class="view-all" id="view-all">
+              View All <span>→</span>
+            </button>
+          </div>
+
+          <div class="report-grid" id="report-grid">
+            <!-- REPORT 1 -->
+            <article class="report-card">
+              <div class="report-thumb thumb-ai">
+                <span>AI</span>
+                <i>✦</i>
+              </div>
+
+              <div class="report-info">
+                <h3>Impact of AI in Healthcare</h3>
+
+                <p class="report-date">
+                  ▦ &nbsp;Apr 26, 2025
+                  <span class="status">Completed</span>
+                </p>
+
+                <p class="report-description">
+                  A comprehensive analysis of how AI is transforming the
+                  healthcare industry...
+                </p>
+
+                <button
+                  class="report-button"
+                  data-report="Impact of AI in Healthcare"
+                >
+                  View Report <b>→</b>
+                </button>
+              </div>
+            </article>
+
+            <!-- REPORT 2 -->
+            <article class="report-card">
+              <div class="report-thumb thumb-energy">
+                <span>♻</span>
+                <i>✦</i>
+              </div>
+
+              <div class="report-info">
+                <h3>Renewable Energy Trends</h3>
+
+                <p class="report-date">
+                  ▦ &nbsp;Apr 25, 2025
+                  <span class="status">Completed</span>
+                </p>
+
+                <p class="report-description">
+                  Exploring the latest trends and innovations in renewable
+                  energy...
+                </p>
+
+                <button
+                  class="report-button"
+                  data-report="Renewable Energy Trends"
+                >
+                  View Report <b>→</b>
+                </button>
+              </div>
+            </article>
+
+            <!-- REPORT 3 -->
+            <article class="report-card">
+              <div class="report-thumb thumb-code">
+                <span>&lt;/&gt;</span>
+                <i>✦</i>
+              </div>
+
+              <div class="report-info">
+                <h3>Future of Web Development</h3>
+
+                <p class="report-date">
+                  ▦ &nbsp;Apr 24, 2025
+                  <span class="status">Completed</span>
+                </p>
+
+                <p class="report-description">
+                  An in-depth look at emerging technologies in web
+                  development...
+                </p>
+
+                <button
+                  class="report-button"
+                  data-report="Future of Web Development"
+                >
+                  View Report <b>→</b>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <p class="demo-note">
+            Sample dashboard reports — live report history will be connected to
+            the backend next.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+      <section class="modal-card">
+        <button class="modal-close" id="modal-close">×</button>
+
+        <p class="eyebrow">RESEARCHMIND</p>
+
+        <h2 id="modal-title">Report preview</h2>
+
+        <p id="modal-copy">This is a sample dashboard report.</p>
+      </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
