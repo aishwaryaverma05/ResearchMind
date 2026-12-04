@@ -26,7 +26,7 @@ def process_search_results(search_response: dict):
             "title": title,
             "url": url,
             "content": content[:1500],
-            "score": result.get("score")
+            "score": result.get("score")  #Tavily's relevance rating (a decimal number between 0.0 and 1.0) that tells you how closely a webpage matches your search query.
         })
 
     return processed_results

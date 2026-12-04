@@ -10,6 +10,14 @@ const resultSection = document.getElementById("result-section");
 const reportContent = document.getElementById("report-content");
 const sourcesList = document.getElementById("sources-list");
 
+// RESEARCH PLAN ELEMENTS
+
+const planSection = document.getElementById("plan-section");
+const planObjective = document.getElementById("plan-objective");
+const planScope = document.getElementById("plan-scope");
+const planSubtopics = document.getElementById("plan-subtopics");
+const planConsiderations = document.getElementById("plan-considerations");
+
 const researchButton = researchForm.querySelector('button[type="submit"]');
 
 // SUGGESTED TOPICS
@@ -43,6 +51,7 @@ researchForm.addEventListener("submit", async (event) => {
     "ResearchMind is searching the web and generating your report. Please wait.";
 
   resultSection.hidden = true;
+  planSection.hidden = true;
 
   try {
     const response = await fetch("http://127.0.0.1:8000/api/research", {
@@ -59,6 +68,50 @@ researchForm.addEventListener("submit", async (event) => {
 
     if (!response.ok) {
       throw new Error(data.detail || "Research generation failed.");
+    }
+
+    // DISPLAY RESEARCH PLAN
+
+    const plan = data.research_plan;
+
+    if (plan) {
+      planObjective.textContent = plan.research_objective || "";
+      planScope.textContent = plan.scope || "";
+
+      // Display subtopics and their research questions
+      planSubtopics.replaceChildren();
+
+      (plan.subtopics || []).forEach((subtopic) => {
+        const container = document.createElement("div");
+        container.className = "subtopic-item";
+
+        const heading = document.createElement("h4");
+        heading.textContent = subtopic.title;
+
+        const questionList = document.createElement("ul");
+
+        (subtopic.research_questions || []).forEach((question) => {
+          const li = document.createElement("li");
+          li.textContent = question;
+          questionList.appendChild(li);
+        });
+
+        container.appendChild(heading);
+        container.appendChild(questionList);
+
+        planSubtopics.appendChild(container);
+      });
+
+      // Display key considerations
+      planConsiderations.replaceChildren();
+
+      (plan.key_considerations || []).forEach((consideration) => {
+        const li = document.createElement("li");
+        li.textContent = consideration;
+        planConsiderations.appendChild(li);
+      });
+
+      planSection.hidden = false;
     }
 
     // DISPLAY REPORT
@@ -94,7 +147,7 @@ researchForm.addEventListener("submit", async (event) => {
     formMessage.textContent =
       "Your research report has been generated successfully!";
 
-    resultSection.scrollIntoView({
+    planSection.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });

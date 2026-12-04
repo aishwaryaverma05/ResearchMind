@@ -39,6 +39,7 @@ def generate_research(request: ResearchRequest):
         result = run_research(query)
 
         return {
+            "research_plan": result["research_plan"],
             "report": result["report"],
             "sources": result["sources"]
         }
