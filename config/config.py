@@ -28,3 +28,11 @@ def get_qdrant_config():
     }
 
 
+def get_database_config():
+    return {
+        "host": os.getenv("DATABASE_HOST", "localhost"),
+        "port": int(os.getenv("DATABASE_PORT", "5432")),
+        "dbname": os.getenv("DATABASE_NAME", "researchmind_db"),
+        "user": os.getenv("DATABASE_USER", "postgres"),
+        "password": os.getenv("DATABASE_PASSWORD")
+    }

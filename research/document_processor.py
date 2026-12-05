@@ -19,9 +19,15 @@ def extract_pdf_text(file_path: str):
     return "\n".join(pages)
 
 
-def chunk_text(text: str, chunk_size: int = 1000, overlap: int = 200):
-    chunks = []
 
+def chunk_text(text: str, chunk_size: int = 1000, overlap: int = 200):
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be greater than 0")
+
+    if overlap < 0 or overlap >= chunk_size:
+        raise ValueError("overlap must be between 0 and chunk_size - 1")
+
+    chunks = []
     start = 0
 
     while start < len(text):
@@ -34,6 +40,7 @@ def chunk_text(text: str, chunk_size: int = 1000, overlap: int = 200):
         start += chunk_size - overlap
 
     return chunks
+
 
 
 embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
