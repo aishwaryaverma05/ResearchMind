@@ -1,45 +1,84 @@
 
 import requests
-from bs4 import BeautifulSoup
-from urllib.parse import urlparse, urlunparse, parse_qsl, urlencode
 import re
+
+from bs4 import BeautifulSoup
+from urllib.parse import (
+    urlparse,
+    urlunparse,
+    parse_qsl,
+    urlencode
+)
+
+from research.guardrails import (
+    is_safe_url,
+    is_safe_url_for_request
+)
+
+
+MAX_RESPONSE_SIZE = 2 * 1024 * 1024
 
 
 def fetch_webpage(url: str):
 
-    # Step 1: Validate URL
-    parsed_url = urlparse(url)
-
-    if parsed_url.scheme not in ["http", "https"]:
+    # Validate URL format
+    if not is_safe_url(url):
         return None
 
-    if not parsed_url.hostname:
+    # Validate DNS resolution
+    if not is_safe_url_for_request(url):
         return None
 
-    # Step 2: Set request headers
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; ResearchMind/1.0)"
     }
 
     try:
-        # Step 3: Fetch webpage
-        response = requests.get(
+        with requests.get(
             url,
             headers=headers,
-            timeout=10
-        )
+            timeout=10,
+            allow_redirects=False,
+            stream=True
+        ) as response:
 
-        response.raise_for_status()
+            # Reject redirects
+            if response.is_redirect or response.is_permanent_redirect:
+                return None
 
-        # Step 4: Check content type
-        content_type = response.headers.get("Content-Type", "")
+            response.raise_for_status()
 
-        if "text/html" not in content_type.lower():
-            return None
+            # Allow only HTML content
+            content_type = response.headers.get("Content-Type", "")
 
-        return response.text
+            if "text/html" not in content_type.lower():
+                return None
 
-    except requests.RequestException:
+            # Check declared response size
+            content_length = response.headers.get("Content-Length")
+
+            if content_length:
+                if int(content_length) > MAX_RESPONSE_SIZE:
+                    return None
+
+            # Read limited response data
+            html = response.raw.read(
+                MAX_RESPONSE_SIZE + 1,
+                decode_content=True
+            )
+
+            if len(html) > MAX_RESPONSE_SIZE:
+                return None
+
+            encoding = response.encoding or "utf-8"
+
+            return html.decode(encoding, errors="replace")
+
+    except (
+        requests.RequestException,
+        ValueError,
+        OSError
+    ):
         return None
 
 
@@ -48,10 +87,8 @@ def extract_webpage_content(html: str):
     if not html:
         return None
 
-    # Step 1: Parse HTML
     soup = BeautifulSoup(html, "html.parser")
 
-    # Step 2: Remove unnecessary HTML elements
     unwanted_tags = [
         "script",
         "style",
@@ -66,18 +103,13 @@ def extract_webpage_content(html: str):
     for tag in soup.find_all(unwanted_tags):
         tag.decompose()
 
-    # Step 3: Extract page title
     title = ""
 
     if soup.title:
         title = soup.title.get_text(strip=True)
 
-    # Step 4: Extract readable text
     content = soup.get_text(separator=" ", strip=True)
-    # Clean unnecessary whitespace
     content = re.sub(r"\s+", " ", content).strip()
-
-    # Limit extracted content
     content = content[:5000]
 
     return {
@@ -85,20 +117,19 @@ def extract_webpage_content(html: str):
         "content": content
     }
 
-def normalize_url(url: str):  # duplicate url se bacahne ke liye
+
+def normalize_url(url: str):
 
     if not url:
         return None
 
     parsed_url = urlparse(url)
 
-    # Remove www. from domain
     domain = parsed_url.netloc.lower()
 
     if domain.startswith("www."):
         domain = domain[4:]
 
-    # Remove tracking parameters
     tracking_params = [
         "utm_source",
         "utm_medium",
@@ -115,10 +146,9 @@ def normalize_url(url: str):  # duplicate url se bacahne ke liye
         if key.lower() not in tracking_params
     ]
 
-    # Remove trailing slash
     path = parsed_url.path.rstrip("/") or "/"
 
-    normalized_url = urlunparse((
+    return urlunparse((
         parsed_url.scheme.lower(),
         domain,
         path,
@@ -127,7 +157,6 @@ def normalize_url(url: str):  # duplicate url se bacahne ke liye
         ""
     ))
 
-    return normalized_url
 
 def extract_metadata(url: str, title: str):
 
@@ -140,28 +169,23 @@ def extract_metadata(url: str, title: str):
     }
 
 
-
 def extract_webpage(url: str):
 
-    # Step 1: Fetch raw HTML
     html = fetch_webpage(url)
 
     if not html:
         return None
 
-    # Step 2: Extract readable content
     extracted_data = extract_webpage_content(html)
 
     if not extracted_data or not extracted_data["content"]:
         return None
 
-    # Step 3: Extract metadata
     metadata = extract_metadata(
         url,
         extracted_data["title"]
     )
 
-    # Step 4: Combine metadata and content
     return {
         **metadata,
         "content": extracted_data["content"]

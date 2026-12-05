@@ -9,3 +9,6 @@ class ResearchState(TypedDict):
     research_results: Annotated[list, operator.add]
     sources: list
     final_report: str
+    source_assessments: list
+    verified_claims: list   
+    document_context: list

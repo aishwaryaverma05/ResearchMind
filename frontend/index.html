@@ -151,8 +151,27 @@
               </button>
             </div>
 
+            <!-- OPTIONAL PDF UPLOAD -->
+            <div class="document-upload">
+              <label for="research-document" class="upload-label">
+                <span class="upload-icon">📄</span>
+                <span>
+                  <strong>Upload a research document (optional)</strong>
+                  <small>PDF only · Maximum file size: 10 MB</small>
+                </span>
+              </label>
+
+              <input
+                id="research-document"
+                type="file"
+                accept=".pdf,application/pdf"
+              />
+
+              <p id="file-name" class="file-name">No document selected</p>
+            </div>
+
             <div class="suggestions">
-              <span class="suggest-label"> ♧ &nbsp;Try these: </span>
+              <span class="suggest-label">♧ &nbsp;Try these:</span>
 
               <button type="button" class="suggestion-chip">
                 Impact of AI in Healthcare
@@ -170,6 +189,7 @@
             <p id="form-message" class="form-message"></p>
           </form>
         </section>
+
         <!-- GENERATED RESEARCH PLAN -->
         <section class="plan-section" id="plan-section" hidden>
           <div class="result-heading">
@@ -208,8 +228,27 @@
           </div>
 
           <div class="result-card">
+            <!-- FINAL REPORT -->
             <div id="report-content" class="report-content"></div>
 
+            <!-- EVIDENCE ANALYSIS -->
+            <div class="evidence-section" id="evidence-section" hidden>
+              <h3>Evidence Analysis</h3>
+
+              <!-- SOURCE CREDIBILITY -->
+              <div class="evidence-block">
+                <h4>Source Credibility</h4>
+                <div id="source-assessments"></div>
+              </div>
+
+              <!-- CLAIM VERIFICATION -->
+              <div class="evidence-block">
+                <h4>Claim Verification</h4>
+                <div id="verified-claims"></div>
+              </div>
+            </div>
+
+            <!-- RESEARCH SOURCES -->
             <div class="sources-container">
               <h3>Research Sources</h3>
               <ul id="sources-list"></ul>
@@ -239,7 +278,7 @@
             <span class="benefit-icon purple">⟳</span>
             <div>
               <strong>Quality Check</strong>
-              <small>Evaluation &amp; refinement</small>
+              <small>Evaluation & refinement</small>
             </div>
           </div>
 
@@ -374,8 +413,12 @@
         <p id="modal-copy">This is a sample dashboard report.</p>
       </section>
     </div>
+
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
     <script src="script.js"></script>
   </body>
 </html>

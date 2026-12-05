@@ -19,3 +19,12 @@ def get_groq_api_key():
         raise ValueError("GROQ_API_KEY is missing from .env")
 
     return api_key
+
+def get_qdrant_config():
+    return {
+        "collection_name": "research_documents", #Qdrant mein documents ke vectors is collection mein store honge
+        "vector_size": 384,  #Hum all-MiniLM-L6-v2 embedding model use karenge, jo 384-dimensional embeddings generate karta hai.
+        "distance": "Cosine" # Similarity measure, jo query aur document embeddings ki similarity compare karega.
+    }
+
+
