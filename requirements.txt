@@ -1,6 +1,9 @@
-streamlit
 groq
 requests
 python-dotenv
 fastapi
 uvicorn
+langgraph
+pydantic
+beautifulsoup4
+httpx
