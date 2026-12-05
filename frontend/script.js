@@ -5,10 +5,6 @@ const fileNameDisplay = document.getElementById("file-name");
 const researchForm = document.getElementById("research-form");
 const formMessage = document.getElementById("form-message");
 
-const modal = document.getElementById("modal");
-const modalTitle = document.getElementById("modal-title");
-const modalCopy = document.getElementById("modal-copy");
-
 const resultSection = document.getElementById("result-section");
 const reportContent = document.getElementById("report-content");
 const sourcesList = document.getElementById("sources-list");
@@ -225,13 +221,9 @@ function displayVerifiedClaims(claims, sources) {
     const card = document.createElement("div");
     card.className = "evidence-card";
 
-    // CLAIM TEXT
-
     const claim = document.createElement("p");
     claim.className = "verified-claim";
     claim.textContent = item.claim || "Claim not available.";
-
-    // VERIFICATION STATUS
 
     const status = document.createElement("span");
 
@@ -249,8 +241,6 @@ function displayVerifiedClaims(claims, sources) {
     status.className = `verification-status status-${statusValue}`;
     status.textContent = statusValue.replaceAll("_", " ");
 
-    // EVIDENCE SCORE
-
     const score = document.createElement("p");
     score.className = "evidence-score";
 
@@ -260,12 +250,8 @@ function displayVerifiedClaims(claims, sources) {
       ? `Evidence Score: ${evidenceScore}/10`
       : "Evidence Score: Not available";
 
-    // EXPLANATION
-
     const explanation = document.createElement("p");
     explanation.textContent = item.explanation || "No explanation available.";
-
-    // SUPPORTING WEB SOURCES
 
     const sourceIds = Array.isArray(item.source_ids) ? item.source_ids : [];
 
@@ -299,8 +285,6 @@ function displayVerifiedClaims(claims, sources) {
       });
     }
 
-    // UPLOADED DOCUMENT EVIDENCE
-
     const documentEvidence = Array.isArray(item.document_evidence)
       ? item.document_evidence
       : [];
@@ -324,8 +308,6 @@ function displayVerifiedClaims(claims, sources) {
       card.appendChild(documentHeading);
       card.appendChild(documentContainer);
     }
-
-    // ADD ELEMENTS TO CLAIM CARD
 
     card.appendChild(claim);
     card.appendChild(status);
@@ -437,8 +419,6 @@ researchForm.addEventListener("submit", async (event) => {
   evidenceSection.hidden = true;
 
   try {
-    // CREATE MULTIPART FORM DATA
-
     const formData = new FormData();
 
     formData.append("query", topic);
@@ -447,7 +427,7 @@ researchForm.addEventListener("submit", async (event) => {
       formData.append("document", selectedFile);
     }
 
-    // SEND REQUEST TO FASTAPI
+    // FASTAPI BACKEND REQUEST
 
     const response = await fetch("http://127.0.0.1:8000/api/research", {
       method: "POST",
@@ -466,7 +446,6 @@ researchForm.addEventListener("submit", async (event) => {
 
     if (plan) {
       planObjective.textContent = plan.research_objective || "";
-
       planScope.textContent = plan.scope || "";
 
       planSubtopics.replaceChildren();
@@ -532,7 +511,6 @@ researchForm.addEventListener("submit", async (event) => {
     resultSection.hidden = false;
 
     formMessage.style.color = "#159a68";
-
     formMessage.textContent =
       "Your research report has been generated successfully!";
 
@@ -547,72 +525,5 @@ researchForm.addEventListener("submit", async (event) => {
     researchButton.disabled = false;
 
     researchButton.innerHTML = "<span>✧</span> Start Research <b>→</b>";
-  }
-});
-
-// SIDEBAR NAVIGATION
-
-document.querySelectorAll(".nav-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll(".nav-link").forEach((item) => {
-      item.classList.remove("active");
-    });
-
-    link.classList.add("active");
-
-    const page = link.dataset.page;
-
-    if (page !== "Home") {
-      openModal(page, `${page} section will be implemented in a later step.`);
-    }
-  });
-});
-
-// REPORT BUTTONS
-
-document.querySelectorAll(".report-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    openModal(
-      button.dataset.report,
-      "This is a sample dashboard report. Live report history will be connected later.",
-    );
-  });
-});
-
-// VIEW ALL REPORTS
-
-document.getElementById("view-all").addEventListener("click", () => {
-  openModal(
-    "All Reports",
-    "Saved research report history will be implemented later.",
-  );
-});
-
-// MODAL FUNCTIONS
-
-function openModal(title, message) {
-  modalTitle.textContent = title;
-  modalCopy.textContent = message;
-
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-}
-
-function closeModal() {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-}
-
-document.getElementById("modal-close").addEventListener("click", closeModal);
-
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) {
-    closeModal();
-  }
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeModal();
   }
 });

@@ -17,7 +17,6 @@
 
   <body>
     <div class="app-shell">
-      <!-- SIDEBAR -->
       <aside class="sidebar">
         <a class="brand" href="#">
           <div class="brand-mark">
@@ -31,25 +30,12 @@
               <circle cx="32" cy="32" r="3" />
             </svg>
           </div>
-
           <span>Multi-Agent<br />Research Analyst</span>
         </a>
 
         <nav class="nav-menu">
           <button class="nav-link active" data-page="Home">
             <span class="nav-icon">⌂</span>Home
-          </button>
-
-          <button class="nav-link" data-page="My Reports">
-            <span class="nav-icon">◷</span>My Reports
-          </button>
-
-          <button class="nav-link" data-page="Settings">
-            <span class="nav-icon">⚙</span>Settings
-          </button>
-
-          <button class="nav-link" data-page="Help">
-            <span class="nav-icon">?</span>Help
           </button>
         </nav>
 
@@ -62,9 +48,7 @@
         <div class="sidebar-wave"></div>
       </aside>
 
-      <!-- MAIN CONTENT -->
       <main class="main-content">
-        <!-- HERO SECTION -->
         <header class="hero">
           <div class="hero-copy">
             <p class="eyebrow">RESEARCHMIND</p>
@@ -81,7 +65,6 @@
             </p>
           </div>
 
-          <!-- AGENT ILLUSTRATION -->
           <div class="agent-art">
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
@@ -124,7 +107,6 @@
           </div>
         </header>
 
-        <!-- RESEARCH INPUT -->
         <section class="research-panel">
           <h2>
             <span class="search-symbol">⌕</span>
@@ -151,7 +133,6 @@
               </button>
             </div>
 
-            <!-- OPTIONAL PDF UPLOAD -->
             <div class="document-upload">
               <label for="research-document" class="upload-label">
                 <span class="upload-icon">📄</span>
@@ -190,7 +171,6 @@
           </form>
         </section>
 
-        <!-- GENERATED RESEARCH PLAN -->
         <section class="plan-section" id="plan-section" hidden>
           <div class="result-heading">
             <h2>✧ Research Plan</h2>
@@ -220,7 +200,6 @@
           </div>
         </section>
 
-        <!-- GENERATED RESEARCH REPORT -->
         <section class="result-section" id="result-section" hidden>
           <div class="result-heading">
             <h2>▤ Research Report</h2>
@@ -228,197 +207,33 @@
           </div>
 
           <div class="result-card">
-            <!-- FINAL REPORT -->
             <div id="report-content" class="report-content"></div>
 
-            <!-- EVIDENCE ANALYSIS -->
             <div class="evidence-section" id="evidence-section" hidden>
               <h3>Evidence Analysis</h3>
 
-              <!-- SOURCE CREDIBILITY -->
               <div class="evidence-block">
                 <h4>Source Credibility</h4>
                 <div id="source-assessments"></div>
               </div>
 
-              <!-- CLAIM VERIFICATION -->
               <div class="evidence-block">
                 <h4>Claim Verification</h4>
                 <div id="verified-claims"></div>
               </div>
             </div>
 
-            <!-- RESEARCH SOURCES -->
             <div class="sources-container">
               <h3>Research Sources</h3>
               <ul id="sources-list"></ul>
             </div>
           </div>
         </section>
-
-        <!-- FEATURES -->
-        <section class="benefits">
-          <div class="benefit">
-            <span class="benefit-icon purple">ϟ</span>
-            <div>
-              <strong>Multi-Agent Workflow</strong>
-              <small>Collaborative AI agents</small>
-            </div>
-          </div>
-
-          <div class="benefit">
-            <span class="benefit-icon cyan">◆</span>
-            <div>
-              <strong>Evidence-Based Results</strong>
-              <small>Research from web sources</small>
-            </div>
-          </div>
-
-          <div class="benefit">
-            <span class="benefit-icon purple">⟳</span>
-            <div>
-              <strong>Quality Check</strong>
-              <small>Evaluation & refinement</small>
-            </div>
-          </div>
-
-          <div class="benefit">
-            <span class="benefit-icon purple">◷</span>
-            <div>
-              <strong>Save Time</strong>
-              <small>Get insights in minutes</small>
-            </div>
-          </div>
-        </section>
-
-        <!-- RECENT REPORTS -->
-        <section class="reports-section">
-          <div class="section-heading">
-            <h2>
-              <span class="report-icon">▤</span>
-              Recent Reports
-            </h2>
-
-            <button class="view-all" id="view-all">
-              View All <span>→</span>
-            </button>
-          </div>
-
-          <div class="report-grid" id="report-grid">
-            <!-- REPORT 1 -->
-            <article class="report-card">
-              <div class="report-thumb thumb-ai">
-                <span>AI</span>
-                <i>✦</i>
-              </div>
-
-              <div class="report-info">
-                <h3>Impact of AI in Healthcare</h3>
-
-                <p class="report-date">
-                  ▦ &nbsp;Apr 26, 2025
-                  <span class="status">Completed</span>
-                </p>
-
-                <p class="report-description">
-                  A comprehensive analysis of how AI is transforming the
-                  healthcare industry...
-                </p>
-
-                <button
-                  class="report-button"
-                  data-report="Impact of AI in Healthcare"
-                >
-                  View Report <b>→</b>
-                </button>
-              </div>
-            </article>
-
-            <!-- REPORT 2 -->
-            <article class="report-card">
-              <div class="report-thumb thumb-energy">
-                <span>♻</span>
-                <i>✦</i>
-              </div>
-
-              <div class="report-info">
-                <h3>Renewable Energy Trends</h3>
-
-                <p class="report-date">
-                  ▦ &nbsp;Apr 25, 2025
-                  <span class="status">Completed</span>
-                </p>
-
-                <p class="report-description">
-                  Exploring the latest trends and innovations in renewable
-                  energy...
-                </p>
-
-                <button
-                  class="report-button"
-                  data-report="Renewable Energy Trends"
-                >
-                  View Report <b>→</b>
-                </button>
-              </div>
-            </article>
-
-            <!-- REPORT 3 -->
-            <article class="report-card">
-              <div class="report-thumb thumb-code">
-                <span>&lt;/&gt;</span>
-                <i>✦</i>
-              </div>
-
-              <div class="report-info">
-                <h3>Future of Web Development</h3>
-
-                <p class="report-date">
-                  ▦ &nbsp;Apr 24, 2025
-                  <span class="status">Completed</span>
-                </p>
-
-                <p class="report-description">
-                  An in-depth look at emerging technologies in web
-                  development...
-                </p>
-
-                <button
-                  class="report-button"
-                  data-report="Future of Web Development"
-                >
-                  View Report <b>→</b>
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <p class="demo-note">
-            Sample dashboard reports — live report history will be connected to
-            the backend next.
-          </p>
-        </section>
       </main>
     </div>
 
-    <!-- MODAL -->
-    <div class="modal-backdrop" id="modal" aria-hidden="true">
-      <section class="modal-card">
-        <button class="modal-close" id="modal-close">×</button>
-
-        <p class="eyebrow">RESEARCHMIND</p>
-
-        <h2 id="modal-title">Report preview</h2>
-
-        <p id="modal-copy">This is a sample dashboard report.</p>
-      </section>
-    </div>
-
-    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-
     <script src="script.js"></script>
   </body>
 </html>
